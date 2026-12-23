@@ -1,8 +1,14 @@
+from pathlib import Path
+
 from sqlmodel import Session, create_engine, select
 
 from app import crud
 from app.core.config import settings
 from app.models import User, UserCreate
+
+if settings.DB_TYPE == "sqlite":
+    # SQLite creates the file but not its folder
+    Path(settings.SQLITE_FILE_NAME).parent.mkdir(parents=True, exist_ok=True)
 
 engine = create_engine(settings.SQLALCHEMY_DATABASE_URI)
 
