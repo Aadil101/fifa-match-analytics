@@ -20,5 +20,7 @@ the root `README.md` for what is and isn't built.
 
 ## Prerequisites
 
+Windows and Python 3.11 or newer.
+
 .venv\Scripts\activate
 python main.py
