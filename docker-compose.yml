@@ -53,6 +53,8 @@ services:
       db:
         condition: service_healthy
         restart: true
+    volumes:
+      - app-sqlite-data:/app/output
     command: bash scripts/prestart.sh
     env_file:
       - .env
@@ -87,6 +89,8 @@ services:
         restart: true
       prestart:
         condition: service_completed_successfully
+    volumes:
+      - app-sqlite-data:/app/output
     env_file:
       - .env
     environment:
@@ -164,6 +168,7 @@ services:
       - traefik.http.routers.${STACK_NAME?Variable not set}-frontend-http.middlewares=https-redirect
 volumes:
   app-db-data:
+  app-sqlite-data:
 
 networks:
   traefik-public:

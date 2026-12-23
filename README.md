@@ -129,6 +129,10 @@ pip install -r requirements.txt
 python main.py                      # appears in the system tray
 ```
 
+To create the web UI's tables and first user, run `uv run bash scripts/prestart.sh`
+in `backend/`. If your `output/app.db` already has those tables but has never been
+migrated, run `uv run alembic stamp head` first.
+
 Then press `Win + O` on a post-match stats screen. The agent logs to
 `fifa_analytics.log`. Note that nothing is stored yet, so there is no match
 history to browse — see [Where this actually is](#where-this-actually-is).
