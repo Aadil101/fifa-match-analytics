@@ -94,8 +94,6 @@ reality. As of the last commit (July 2025):
 **Known rough edges:**
 
 - PaddleOCR loads on the first OCR request, which adds roughly a minute to it.
-- PaddleOCR is not a declared backend dependency; install it separately (see
-  `poc/ocr/README.md`).
 - `backend/app/core/ocr.py` keeps a module-level dict, which is server-side state
   that shouldn't be there.
 - Text filetypes and OCR accuracy are unmeasured; there is no benchmark yet.
