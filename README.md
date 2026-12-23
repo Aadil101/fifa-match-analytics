@@ -93,7 +93,9 @@ reality. As of the last commit (July 2025):
 
 **Known rough edges:**
 
-- PaddleOCR loads at import, which adds roughly a minute to backend startup.
+- PaddleOCR loads on the first OCR request, which adds roughly a minute to it.
+- PaddleOCR is not a declared backend dependency; install it separately (see
+  `poc/ocr/README.md`).
 - `backend/app/core/ocr.py` keeps a module-level dict, which is server-side state
   that shouldn't be there.
 - Text filetypes and OCR accuracy are unmeasured; there is no benchmark yet.
@@ -117,7 +119,7 @@ The backend and the agent run separately, both on the same Windows machine.
 # backend
 cd backend
 uv sync
-uv run fastapi dev app/main.py      # http://localhost:8000  (first start is slow: PaddleOCR)
+uv run fastapi dev app/main.py      # http://localhost:8000  (first OCR request is slow: PaddleOCR)
 
 # agent, in a second terminal
 cd agent

@@ -1,8 +1,9 @@
-from app.core.ocr import res, ocr_engine
+from app.core.ocr import get_ocr_engine, res
+
 
 def perform_ocr(image_path: str, image_type: str) -> None:
-    # Run OCR inference on an image 
-    results = ocr_engine.predict(input=image_path)
+    # Run OCR inference on an image
+    results = get_ocr_engine().predict(input=image_path)
 
     # Visualize the results and save the JSON results
     for result in results:

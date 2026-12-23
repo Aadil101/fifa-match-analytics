@@ -165,6 +165,13 @@ export type LoginRecoverPasswordHtmlContentData = {
 
 export type LoginRecoverPasswordHtmlContentResponse = string
 
+export type OcrPerformOcrData = {
+  imagePath: string
+  imageType: string
+}
+
+export type OcrPerformOcrResponse = Message
+
 export type PrivateCreateUserData = {
   requestBody: PrivateUserCreate
 }

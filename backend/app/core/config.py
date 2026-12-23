@@ -7,7 +7,6 @@ from pydantic import (
     BeforeValidator,
     EmailStr,
     HttpUrl,
-    PostgresDsn,
     computed_field,
     model_validator,
 )
@@ -66,14 +65,16 @@ class Settings(BaseSettings):
             case "sqlite":
                 return f"sqlite:///{self.SQLITE_FILE_NAME}"
             case "postgresql":
-                return str(MultiHostUrl.build(
-                    scheme="postgresql+psycopg",
-                    username=self.POSTGRES_USER,
-                    password=self.POSTGRES_PASSWORD,
-                    host=self.POSTGRES_SERVER,
-                    port=self.POSTGRES_PORT,
-                    path=self.POSTGRES_DB,
-                ))
+                return str(
+                    MultiHostUrl.build(
+                        scheme="postgresql+psycopg",
+                        username=self.POSTGRES_USER,
+                        password=self.POSTGRES_PASSWORD,
+                        host=self.POSTGRES_SERVER,
+                        port=self.POSTGRES_PORT,
+                        path=self.POSTGRES_DB,
+                    )
+                )
 
     SMTP_TLS: bool = True
     SMTP_SSL: bool = False
