@@ -1,24 +1,46 @@
+# One grouped PR per area each month. The ignore rules only affect these routine
+# updates; Dependabot security alerts are not filtered by them.
 version: 2
 updates:
   # GitHub Actions
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: daily
+      interval: monthly
+    groups:
+      github-actions:
+        patterns: ["*"]
     commit-message:
       prefix: ⬆
   # Python uv
   - package-ecosystem: uv
     directory: /backend
     schedule:
-      interval: daily
+      interval: monthly
+    groups:
+      backend:
+        patterns: ["*"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     commit-message:
       prefix: ⬆
   # npm
   - package-ecosystem: npm
     directory: /frontend
     schedule:
-      interval: daily
+      interval: monthly
+    groups:
+      frontend:
+        patterns: ["*"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+      # Minor releases of these need a migration
+      - dependency-name: "@tanstack/*router*"
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: "@hey-api/openapi-ts"
+        update-types: ["version-update:semver-minor"]
     commit-message:
       prefix: ⬆
   # Docker
@@ -27,13 +49,28 @@ updates:
       - /backend
       - /frontend
     schedule:
-      interval: weekly
+      interval: monthly
+    groups:
+      docker:
+        patterns: ["*"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+      # Python 3.x releases are upgrades to plan, not routine updates
+      - dependency-name: "python"
+        update-types: ["version-update:semver-minor"]
     commit-message:
       prefix: ⬆
   # Docker Compose
   - package-ecosystem: docker-compose
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
+    groups:
+      docker-compose:
+        patterns: ["*"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     commit-message:
       prefix: ⬆
