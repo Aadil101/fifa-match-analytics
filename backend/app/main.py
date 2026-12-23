@@ -1,6 +1,7 @@
 import os
-import uvicorn
+
 import sentry_sdk
+import uvicorn
 from fastapi import FastAPI
 from fastapi.routing import APIRoute
 from fastapi.staticfiles import StaticFiles
@@ -38,7 +39,9 @@ app.include_router(api_router, prefix=settings.API_V1_STR)
 # Serve UIs from backend
 current_dir = os.path.dirname(os.path.abspath(__file__))
 frontend_dist = os.path.join(current_dir, "..", "..", "frontend", "dist")
-app.mount("/", StaticFiles(directory=frontend_dist), name="ui")
+# The build is absent in CI and in the backend Docker image
+if os.path.isdir(frontend_dist):
+    app.mount("/", StaticFiles(directory=frontend_dist), name="ui")
 
 # This is strictly to allow for debugging the backend
 if __name__ == "__main__":

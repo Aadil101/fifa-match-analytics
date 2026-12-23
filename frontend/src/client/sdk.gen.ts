@@ -23,6 +23,8 @@ import type {
   LoginResetPasswordResponse,
   LoginRecoverPasswordHtmlContentData,
   LoginRecoverPasswordHtmlContentResponse,
+  OcrPerformOcrData,
+  OcrPerformOcrResponse,
   PrivateCreateUserData,
   PrivateCreateUserResponse,
   UsersReadUsersData,
@@ -266,6 +268,32 @@ export class LoginService {
       url: "/api/v1/password-recovery-html-content/{email}",
       path: {
         email: data.email,
+      },
+      errors: {
+        422: "Validation Error",
+      },
+    })
+  }
+}
+
+export class OcrService {
+  /**
+   * Perform Ocr
+   * @param data The data for the request.
+   * @param data.imagePath
+   * @param data.imageType
+   * @returns Message Successful Response
+   * @throws ApiError
+   */
+  public static performOcr(
+    data: OcrPerformOcrData,
+  ): CancelablePromise<OcrPerformOcrResponse> {
+    return __request(OpenAPI, {
+      method: "POST",
+      url: "/api/v1/ocr/{image_type}/{image_path}",
+      path: {
+        image_path: data.imagePath,
+        image_type: data.imageType,
       },
       errors: {
         422: "Validation Error",
